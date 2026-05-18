@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Systemy liczbowe</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<header>
+    <img src="cyfry.gif" alt="Cyfry szesnastkowe">
+    <h1>Pozycyjne systemy liczbowe</h1>
+</header>
+
+<section id="lewy">
+    <table>
+        <tr>
+            <th>System</th>
+            <th>Podstawa</th>
+            <th>Cyfry</th>
+        </tr>
+
+        <tr>
+            <td>Binarny</td>
+            <td>2</td>
+            <td>0,1</td>
+        </tr>
+
+        <tr>
+            <td>Ósemkowy</td>
+            <td>8</td>
+            <td>0-7</td>
+        </tr>
+
+        <tr>
+            <td>Dziesiętny</td>
+            <td>10</td>
+            <td>0-9</td>
+        </tr>
+
+        <tr>
+            <td>Szesnastkowy</td>
+            <td>16</td>
+            <td>0-9,A-F</td>
+        </tr>
+
+    </table>
+</section>
+
+<section id="srodkowy">
+
+    <input type="number" id="liczba" placeholder="Wpisz liczbę dziesiętną">
+
+    <button onclick="zamien()">
+        Przelicz na binarny
+    </button>
+
+    <p id="wynik">Brak obliczeń</p>
+
+</section>
+
+<section id="prawy">
+
+    <h2>Słowniczek</h2>
+
+    <dl>
+        <dt>Binarny</dt>
+        <dd>System liczbowy o podstawie 2</dd>
+
+        <dt>
+            <a href="https://szesnastkowy_system_liczbowy.pl">
+                Heksadecymalny
+            </a>
+        </dt>
+
+        <dd>System liczbowy o podstawie 16</dd>
+    </dl>
+
+</section>
+
+<footer>
+    <p>Stronę opracował: <i>12345678901</i></p>
+</footer>
+
+<script>
+
+function zamien() {
+
+    let liczba = parseInt(document.getElementById("liczba").value);
+
+    let binarna = liczba.toString(2);
+
+    binarna = binarna.replace(/\B(?=(\d{4})+(?!\d))/g, " ");
+
+    document.getElementById("wynik").innerHTML =
+        binarna + "<sub>(2)</sub>";
+}
+
+</script>
+
+</body>
+</html>
